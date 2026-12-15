@@ -1,0 +1,29 @@
+# In order to see this, use D2 Playground with ELK and Neutral Gray
+
+title: Component View {
+  near: bottom-center
+  shape: text
+}
+
+Oil Spill.Oil Spill Dataset 1
+Oil Spill.Oil Spill Dataset 2
+Input Ocean Image
+Input Ocean Image -> Oil Spill.Oil Spill Image Processing
+Oil Spill.Oil Spill Dataset 1 -> Oil Spill.Oil Spill Image Processing
+Oil Spill.Oil Spill Dataset 2 -> Oil Spill.Oil Spill Image Processing
+Oil Spill.Oil Spill Image Processing -> Oil Spill.Oil Spill Fitness Function: Uses
+Oil Spill.Oil Spill Image Processing -> Oil Spill.Oil Spill Fitness Function: Determines
+Oil Spill.Oil Spill Fitness Function -> PSO
+
+Storm.Storm Dataset 1
+Storm.Storm Dataset 2
+Input Weather Image
+Input Weather Image -> Storm.Storm Image Processing
+Storm.Storm Dataset 1 -> Storm.Storm Image Processing
+Storm.Storm Dataset 2 -> Storm.Storm Image Processing
+Storm.Storm Image Processing -> Storm.Storm Fitness Function: Uses
+Storm.Storm Image Processing -> Storm.Storm Fitness Function: Determines
+Storm.Storm Fitness Function -> PSO
+
+PSO -> PSO: loop
+PSO -> Spatial Coordinates of Interest

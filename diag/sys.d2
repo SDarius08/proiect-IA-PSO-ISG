@@ -1,0 +1,54 @@
+# In order to see this, use ELK layout inside D2 Playground
+
+direction: right
+
+fit: Determining the fitness function {
+  fitness: Fitness Function {
+    desc: "Choosing the right fitness \nfunction based on point values" {
+      shape: text
+    }
+    desc2: "Creating oil.fit and storm.fit" {
+      shape: text
+    }
+  }
+  data: Data Processing {
+    desc: "Extract important information \nusing OpenCV, NumPy, scikit-image,\n and Rasterio" {
+      shape: text
+    }
+  }
+  zen: Zenodo Images {
+    desc: "Using satellite image \ndatasets like MADOS" {
+      shape: text
+    }
+  }
+
+  zen -> data
+  data -> fitness
+}
+
+pso: Applying PSO {
+  input: Input Image {
+    desc: "Uploaded through the \ninterface (graphical \n<tkinter or pyqt> or CLI)" {
+      shape: text
+    }
+  }
+
+  proc: Data Processing {
+    desc: "Using the same methods as\nthose used to determine\nthe fitness function" {
+      shape: text
+    }
+  }
+
+  app: "Applying PSO" {
+    desc: "Looping PSO until the\nend condition is met" {
+      shape: text
+    }
+  }
+
+  coord: Spatial Coordinates
+
+  input -> proc
+  proc -> app
+  app -> coord
+}
+
