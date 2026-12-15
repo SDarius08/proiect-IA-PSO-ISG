@@ -1,16 +1,25 @@
+# TALA
+
+direction: right
+
 pso: PSO Backend {
   file: pso\.py
-  filei: problem_proc\.py
 }
 
 storm: Storm {
-  filep: storm_proc\.py
-  filed: storm_data\.py
+  filep: problem\.py
+  filed: data\.py
+  filep -> filed
 }
 
 oil: Oil Spill {
-  filep: oil_proc\.py
-  filed: oil_data\.py
+  filep: problem\.py
+  filed: data\.py
+  filep -> filed
+}
+
+probi: Problem Interface {
+  filep: problem\.py
 }
 
 int: Interface Frontend {
@@ -23,14 +32,14 @@ main: main\.py
 
 main -> int.filei
 
-int.filei -> int.filec
-int.filei -> int.fileg
+int.filec -> int.filei
+int.fileg -> int.filei
 
 int.filec -> pso.file
 int.fileg -> pso.file
 
-pso.file -> pso.filei
+pso.file -> probi.filep
 
-pso.filei -> storm.filep
-pso.filei -> oil.filep
+storm.filep -> probi.filep
+oil.filep -> probi.filep
 
